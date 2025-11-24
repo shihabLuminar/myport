@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Personal portfolio showcasing projects, skills and contact details.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted: #98a0b3;
+      --accent: #7c5cff;
+      --glass: rgba(255,255,255,0.04);
+      --radius: 14px;
+      color-scheme: dark;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#07101a 0%,var(--bg) 100%);color:#e6eef8;line-height:1.45}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* Header */
+    header{backdrop-filter: blur(6px);background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);border-radius:12px;padding:14px;margin:12px 0;display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),#4e9ef2);display:grid;place-items:center;border-radius:10px;font-weight:800}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{font-weight:600;color:var(--muted)}
+    nav a:hover{color:#fff}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin:28px 0}
+    .intro h1{font-size:clamp(26px,4vw,40px);margin:0 0 10px}
+    .intro p{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:12px}
+    .btn{padding:10px 16px;border-radius:10px;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#5dd0ff);color:#061126}
+    .btn-ghost{border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted)}
+
+    .profile-card{background:var(--card);padding:18px;border-radius:16px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .avatar{width:100%;height:360px;border-radius:10px;object-fit:cover;background:linear-gradient(135deg,#0b1220,#07102a);display:grid;place-items:center;font-size:28px;color:var(--muted)}
+    .meta{margin-top:12px;display:flex;justify-content:space-between;gap:12px}
+    .meta div{flex:1;text-align:center}
+    .meta .val{font-weight:700}
+    
+    /* Sections */
+    section{margin:26px 0}
+    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+    .section-title h2{margin:0}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px}
+
+    /* Projects grid */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .project{padding:14px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+    .project h3{margin:0 0 8px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{padding:6px 8px;border-radius:8px;font-size:12px;background:rgba(255,255,255,0.03)}
+
+    /* Skills */
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:999px;font-weight:600}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    form input, form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    form textarea{min-height:140px;resize:vertical}
+    .socials{display:flex;gap:10px}
+    .socials a{display:inline-flex;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+
+    footer{padding:24px 0;color:var(--muted);text-align:center}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .contact-grid{grid-template-columns:1fr}
+    }
+
+    /* Small utilities */
+    .muted{color:var(--muted)}
+    .center{display:grid;place-items:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark">YN</div>
+        <div>
+          <div style="font-weight:700">Your Name</div>
+          <small class="muted">Flutter & Web Developer</small>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <h1>Hi — I’m <span style="background:linear-gradient(90deg,var(--accent),#5dd0ff);-webkit-background-clip:text;background-clip:text;color:transparent;">Your Name</span></h1>
+          <p class="muted">I build beautiful and performant mobile apps & web experiences using Flutter and modern web technologies. I’m currently open to freelance and full-time roles.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#contact">Hire me</a>
+            <a class="btn btn-ghost" href="#projects">See projects</a>
+          </div>
+          <div style="margin-top:18px;color:var(--muted);font-size:14px">Based in India • MCA student • Available for remote work</div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="avatar">Add a headshot image here</div>
+          <div class="meta">
+            <div><div class="val">6+</div><div class="muted">Projects</div></div>
+            <div><div class="val">Flutter</div><div class="muted">Primary</div></div>
+            <div><div class="val">Open</div><div class="muted">To work</div></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about">
+        <div class="section-title">
+          <h2>About</h2>
+          <div class="muted">— who I am</div>
+        </div>
+        <div class="card">
+          <p>Hello! I’m a mobile app developer specializing in Flutter, building cross-platform apps with clean architecture and smooth UI/UX. I enjoy writing maintainable code, working with state management solutions, and integrating APIs & Firebase services. Outside of coding I like reading tech blogs and exploring UI design patterns.</p>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-title">
+          <h2>Projects</h2>
+          <div class="muted">— selected work</div>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <h3>ShopEase — eCommerce app</h3>
+            <p class="muted">A cross-platform shopping app with cart, payment (Razorpay), and admin dashboard.</p>
+            <div class="tags" style="margin-top:12px">
+              <span class="tag">Flutter</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">Razorpay</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <h3>FitTrack — Fitness tracker</h3>
+            <p class="muted">Track workouts, progress charts, and sync across devices using cloud storage.</p>
+            <div class="tags" style="margin-top:12px">
+              <span class="tag">Flutter</span>
+              <span class="tag">Charts</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <h3>Orbixil Website</h3>
+            <p class="muted">Landing page and portfolio site for Orbixil Technologies with SEO-friendly markup.</p>
+            <div class="tags" style="margin-top:12px">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">SEO</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <h3>ChatNow — Messaging app (MVP)</h3>
+            <p class="muted">Realtime chat using Firebase Realtime Database with push notifications.</p>
+            <div class="tags" style="margin-top:12px">
+              <span class="tag">Flutter</span>
+              <span class="tag">Firebase</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="section-title">
+          <h2>Skills</h2>
+          <div class="muted">— tools & tech</div>
+        </div>
+        <div class="card">
+          <div class="skills">
+            <div class="skill">Flutter</div>
+            <div class="skill">Dart</div>
+            <div class="skill">Firebase</div>
+            <div class="skill">REST APIs / Dio</div>
+            <div class="skill">Provider / Bloc / Riverpod</div>
+            <div class="skill">Git</div>
+            <div class="skill">HTML & CSS</div>
+            <div class="skill">Responsive UI</div>
+            <div class="skill">Unit Testing</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="section-title">
+          <h2>Contact</h2>
+          <div class="muted">— let’s build something</div>
+        </div>
+        <div class="contact-grid">
+          <div>
+            <form onsubmit="event.preventDefault();handleSubmit();">
+              <div style="display:grid;gap:10px">
+                <input id="name" type="text" placeholder="Your name" required>
+                <input id="email" type="email" placeholder="Your email" required>
+                <input id="subject" type="text" placeholder="Subject">
+                <textarea id="message" placeholder="Message" required></textarea>
+                <button class="btn btn-primary" type="submit">Send message</button>
+              </div>
+            </form>
+            <div style="margin-top:12px;color:var(--muted);font-size:13px">Or email me at <a href="mailto:youremail@example.com">youremail@example.com</a></div>
+          </div>
+
+          <aside class="card center">
+            <div class="muted">Connect</div>
+            <div style="margin-top:12px" class="socials">
+              <a href="#">GitHub</a>
+              <a href="#">LinkedIn</a>
+              <a href="#">Twitter</a>
+            </div>
+            <div style="margin-top:16px;color:var(--muted);font-size:13px">Based in India • Open for freelance</div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="muted">© <span id="year"></span> Your Name. Built with ❤️ using Flutter habits and web skills.</div>
+    </footer>
+  </div>
+
+  <script>
+    // small JS helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleSubmit(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        alert('Please fill required fields');
+        return;
+      }
+      // open mail client as a simple fallback
+      const mailto = `mailto:youremail@example.com?subject=${encodeURIComponent(subject || 'Portfolio inquiry')}&body=${encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message)}`;
+      window.location.href = mailto;
+    }
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+      })
+    })
+  </script>
+</body>
+</html>
